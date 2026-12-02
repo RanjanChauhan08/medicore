@@ -1,0 +1,16 @@
+flowchart TB
+  subgraph Sources
+    ENTRY["Staff & patient entry (UI)"]
+    IMPORT["FHIR import (Patient)"]
+    CSV["Synthetic CSV datasets"]
+  end
+  ENTRY -->|validated, authorised, audited| PG[(PostgreSQL)]
+  IMPORT -->|validated, idempotent by source URL| PG
+  PG -->|"record reads (logged in record_access_log)"| UI["Role-shaped views"]
+  PG -->|"de-identified rows (no names/MRN)"| AN["Analytics service"]
+  AN -->|"aggregates + small-cell suppression"| REP["Admin reports"]
+  CSV --> PROC["Processing pipeline (CLI/API)"] -->|"clean records + quarantine with reasons"| OUT["JSON reports"]
+  PG -->|"outbox"| JOBS["Worker"]
+  JOBS -->|"consent re-checked; conditional PUT"| FHIRS["FHIR server"]
+  JOBS -->|"consent-aware, no clinical content"| MSG["Email/SMS sandbox"]
+  PG -->|"pg_dump | AES-256"| BK["Encrypted backups"]

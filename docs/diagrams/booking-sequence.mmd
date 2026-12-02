@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor R as Receptionist / patient
+  participant W as Next.js BFF
+  participant A as Express API
+  participant DB as PostgreSQL
+  participant J as Worker
+  R->>W: POST /api/bff/appointments (Idempotency-Key)
+  W->>A: POST /api/v1/appointments + Bearer token
+  A->>A: auth, RBAC, validate (offset required)
+  A->>DB: BEGIN, idempotency key insert
+  A->>DB: patient visible? doctor schedule (local tz)?
+  A->>A: fits working hours and slot grid (DST-aware)
+  A->>DB: INSERT appointment
+  alt overlapping live appointment
+    DB-->>A: 23P01 exclusion violation
+    A-->>W: 409 APPOINTMENT_CONFLICT
+  else free
+    A->>DB: care team + status event + audit + outbox (same tx)
+    A->>DB: COMMIT
+    A-->>W: 201 appointment
+    J->>DB: claim outbox (SKIP LOCKED)
+    J->>J: confirmation if communications consent
+  end

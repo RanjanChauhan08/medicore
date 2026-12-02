@@ -1,0 +1,51 @@
+erDiagram
+  USERS ||--o| STAFF_PROFILES : has
+  DEPARTMENTS ||--o{ STAFF_PROFILES : employs
+  USERS ||--o| PATIENTS : "portal account"
+  PATIENTS ||--o{ ALLERGIES : has
+  PATIENTS ||--o{ CARE_TEAM_MEMBERS : "visible to"
+  USERS ||--o{ CARE_TEAM_MEMBERS : "member (attending/nurse/break_glass)"
+  PATIENTS ||--o{ CONSENTS : gives
+  CONSENTS ||--o{ CONSENT_EVENTS : "history (append-only)"
+  USERS ||--o{ PROVIDER_SCHEDULES : "works (local tz)"
+  USERS ||--o{ SCHEDULE_BLOCKS : "leave"
+  PATIENTS ||--o{ APPOINTMENTS : books
+  USERS ||--o{ APPOINTMENTS : "provider (no overlap: EXCLUDE gist)"
+  APPOINTMENTS ||--o{ APPOINTMENT_EVENTS : "status history"
+  PATIENTS ||--o{ WAITLIST_ENTRIES : waits
+  APPOINTMENTS ||--o| ENCOUNTERS : "becomes"
+  ENCOUNTERS ||--o{ DIAGNOSES : "(encounter_id, patient_id)"
+  ENCOUNTERS ||--o{ MEDICATION_ORDERS : "(encounter_id, patient_id)"
+  MEDICATIONS ||--o{ MEDICATION_ORDERS : formulary
+  ENCOUNTERS ||--o{ LAB_ORDERS : "(encounter_id, patient_id)"
+  LAB_TESTS ||--o{ LAB_ORDERS : catalogue
+  LAB_ORDERS ||--o{ LAB_RESULTS : "(lab_order_id, patient_id), immutable versions"
+  PATIENTS ||--o{ INVOICES : billed
+  ENCOUNTERS ||--o| INVOICES : "one live invoice"
+  INVOICES ||--o{ INVOICE_LINES : contains
+  INVOICES ||--o{ INVOICE_PAYMENTS : "simulated"
+  PATIENTS ||--o{ RECORD_ACCESS_LOG : "who looked (append-only)"
+  USERS ||--o{ AUDIT_EVENTS : "changes (append-only)"
+  PATIENTS ||--o{ NOTIFICATIONS : "sandbox email/SMS"
+  PATIENTS ||--o{ FHIR_EXCHANGES : "export/import"
+  PATIENTS {
+    uuid id PK
+    text mrn UK
+    date date_of_birth
+    bool is_synthetic "CHECK true"
+    int version "optimistic concurrency"
+  }
+  APPOINTMENTS {
+    uuid id PK
+    uuid provider_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+    text status
+  }
+  LAB_RESULTS {
+    uuid id PK
+    uuid lab_order_id FK
+    uuid patient_id FK
+    numeric value
+    bool is_current
+  }

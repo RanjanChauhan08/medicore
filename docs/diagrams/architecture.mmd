@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph Browser
+    UI["Next.js UI<br/>role areas: patient · reception · clinic · lab · billing · admin"]
+  end
+  subgraph Edge["edge network"]
+    NGINX["nginx (prod)<br/>TLS · HSTS · rate limits"]
+    WEB["Next.js server<br/>BFF /api/bff/* · httpOnly cookies · CSRF origin check"]
+    API["Express API (TypeScript)<br/>auth · RBAC + record-level access · consent · workflows · audit"]
+    WORKER["Worker<br/>outbox dispatcher · notifications · waitlist offers · FHIR jobs · reminders"]
+    ANALYTICS["FastAPI analytics<br/>reports · data processing (no diagnoses)"]
+    FHIR["FHIR R4 mock<br/>(or public test server)"]
+    MAIL["Mailpit (email sandbox)<br/>SMS = logged sandbox"]
+  end
+  subgraph Data["data network (internal in prod)"]
+    PG[("PostgreSQL 16<br/>exclusion constraints · append-only audit & access logs")]
+    REDIS[("Redis<br/>BullMQ queues · rate limits")]
+  end
+  UI --> NGINX --> WEB
+  WEB -- "Bearer token (server-side)" --> API
+  API --> PG
+  API --> REDIS
+  WORKER --> PG
+  WORKER --> REDIS
+  API -- "service JWT, de-identified rows" --> ANALYTICS
+  WORKER -- "conditional PUT (idempotent)" --> FHIR
+  WORKER --> MAIL

@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor D as Doctor
+  actor L as Lab technician
+  actor P as Patient
+  participant A as API
+  participant DB as PostgreSQL
+  D->>A: order test (encounter in progress, treatment consent)
+  A->>DB: lab_order with accession number
+  L->>A: collect (scan label = accession)
+  L->>A: start processing
+  L->>A: result {accession, MRN, value, unit}
+  alt accession or MRN differs from the order
+    A->>DB: audit lab.specimen_mismatch (outside tx)
+    A-->>L: 422 SPECIMEN_MISMATCH, nothing stored
+  else match
+    A->>A: convert unit, plausibility check, flag
+    A->>DB: lab_result (FK lab_order_id+patient_id), order -> resulted, outbox
+    A-->>D: notification (critical -> SMS)
+    D->>A: verify
+    A-->>P: "a result is available" (no values in the message)
+    P->>A: view (verified results only)
+  end
