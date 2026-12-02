@@ -1,0 +1,84 @@
+# Render Blueprint (managed hosting with HTTPS): New -> Blueprint -> pick this repository -> Apply.
+# Free plan limits (see docs/deployment.md): services sleep after 15 minutes idle, the free Postgres
+# expires after 30 days, there are no background workers or release commands, and a workspace may have
+# only ONE free Key Value. So the API runs jobs itself straight from the PostgreSQL outbox without Redis
+# (JOB_BACKEND=inline, RUN_JOBS_IN_API=true) and migrates at start-up (MIGRATE_ON_START).
+# Database: the workspace's one free Postgres server (WorkSphere's, private network only) hosts a separate
+# "medicore" database; see the SHARED_PG_* variables below and docs/deployment.md.
+
+envVarGroups:
+  - name: medicore-shared
+    envVars:
+      - key: JWT_ACCESS_SECRET # API signs tokens; web app verifies the role claim
+        generateValue: true
+      - key: SERVICE_TOKEN_SECRET # API <-> analytics service
+        generateValue: true
+
+services:
+  - type: web
+    name: medicore-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: ./apps/api
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: medicore-shared
+      - { key: NODE_ENV, value: production }
+      - { key: APP_ENV, value: staging }
+      # Free plan allows one Postgres per workspace, already used by WorkSphere (worksphere-db). MediCore
+      # gets its OWN database ("medicore") on that server: the API creates it on first start and migrates it.
+      # Credentials are passed by Render; nobody copies a password. On a paid plan, define a medicore-db
+      # database below and use DATABASE_URL fromDatabase instead.
+      - key: SHARED_PG_HOST
+        fromDatabase: { name: worksphere-db, property: host }
+      - key: SHARED_PG_PORT
+        fromDatabase: { name: worksphere-db, property: port }
+      - key: SHARED_PG_USER
+        fromDatabase: { name: worksphere-db, property: user }
+      - key: SHARED_PG_PASSWORD
+        fromDatabase: { name: worksphere-db, property: password }
+      - key: SHARED_PG_DATABASE
+        fromDatabase: { name: worksphere-db, property: database }
+      - { key: DATABASE_NAME, value: medicore }
+      - { key: JOB_BACKEND, value: inline } # no Redis on the free plan; use bullmq + a Key Value on paid plans
+      - key: ANALYTICS_URL
+        fromService: { type: web, name: medicore-analytics, envVarKey: RENDER_EXTERNAL_URL }
+      - key: FHIR_BASE_URL # the sandbox FHIR mock below (synthetic data only)
+        fromService: { type: web, name: medicore-fhir-mock, envVarKey: RENDER_EXTERNAL_URL }
+      - { key: RUN_JOBS_IN_API, value: "true" }
+      - { key: MIGRATE_ON_START, value: "true" }
+      - { key: SEED_DEMO_DATA, value: "true" } # synthetic demo accounts for the review
+      - { key: MFA_DEV_ECHO, value: "true" } # simulation aid: one-time codes shown on screen
+      - { key: LOG_LEVEL, value: info }
+
+  - type: web
+    name: medicore-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: ./apps/web
+    healthCheckPath: /login
+    envVars:
+      - fromGroup: medicore-shared
+      - key: API_URL
+        fromService: { type: web, name: medicore-api, envVarKey: RENDER_EXTERNAL_URL }
+      - { key: SHOW_DEMO_ACCOUNTS, value: "true" }
+
+  - type: web
+    name: medicore-analytics
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/analytics/Dockerfile
+    dockerContext: ./services/analytics
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: medicore-shared
+
+  - type: web
+    name: medicore-fhir-mock
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/fhir-mock/Dockerfile
+    dockerContext: ./services/fhir-mock
+    healthCheckPath: /health
