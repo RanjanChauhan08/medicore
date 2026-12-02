@@ -1,0 +1,120 @@
+{
+  "input": 11,
+  "accepted": 6,
+  "quarantined": 5,
+  "missingByField": {},
+  "providers": [
+    {
+      "provider": "Dr Arjun Mehta",
+      "department": "General Medicine",
+      "appointments": 4,
+      "completed": 2,
+      "cancelled": 1,
+      "noShows": 1,
+      "noShowRate": 0.3333,
+      "medianWaitMinutes": 22.5
+    },
+    {
+      "provider": "Dr Kavya Rao",
+      "department": "Cardiology",
+      "appointments": 1,
+      "completed": 1,
+      "cancelled": 0,
+      "noShows": 0,
+      "noShowRate": 0.0,
+      "medianWaitMinutes": 25.0
+    },
+    {
+      "provider": "Dr Sam Evans",
+      "department": "Telehealth (UK)",
+      "appointments": 1,
+      "completed": 1,
+      "cancelled": 0,
+      "noShows": 0,
+      "noShowRate": 0.0,
+      "medianWaitMinutes": 7.0
+    }
+  ],
+  "records": [
+    {
+      "appointmentId": "A-1001",
+      "provider": "Dr Arjun Mehta",
+      "department": "General Medicine",
+      "status": "completed",
+      "scheduledUtc": "2026-11-02T03:30:00+00:00",
+      "waitMinutes": 15.0
+    },
+    {
+      "appointmentId": "A-1002",
+      "provider": "Dr Arjun Mehta",
+      "department": "General Medicine",
+      "status": "completed",
+      "scheduledUtc": "2026-11-02T03:45:00+00:00",
+      "waitMinutes": 30.0
+    },
+    {
+      "appointmentId": "A-1003",
+      "provider": "Dr Arjun Mehta",
+      "department": "General Medicine",
+      "status": "no_show",
+      "scheduledUtc": "2026-11-02T04:00:00+00:00",
+      "waitMinutes": null
+    },
+    {
+      "appointmentId": "A-1004",
+      "provider": "Dr Arjun Mehta",
+      "department": "General Medicine",
+      "status": "cancelled",
+      "scheduledUtc": "2026-11-02T04:15:00+00:00",
+      "waitMinutes": null
+    },
+    {
+      "appointmentId": "A-1005",
+      "provider": "Dr Kavya Rao",
+      "department": "Cardiology",
+      "status": "completed",
+      "scheduledUtc": "2026-11-02T04:30:00+00:00",
+      "waitMinutes": 25.0
+    },
+    {
+      "appointmentId": "A-1007",
+      "provider": "Dr Sam Evans",
+      "department": "Telehealth (UK)",
+      "status": "completed",
+      "scheduledUtc": "2026-10-25T00:30:00+00:00",
+      "waitMinutes": 7.0
+    }
+  ],
+  "quarantine": [
+    {
+      "row": 7,
+      "reasons": [
+        "scheduled_local: 2027-03-28T01:30 does not exist in Europe/London (daylight-saving gap)"
+      ]
+    },
+    {
+      "row": 9,
+      "reasons": [
+        "unknown time zone 'Mars/Olympus'"
+      ]
+    },
+    {
+      "row": 10,
+      "reasons": [
+        "unknown status 'seen'"
+      ]
+    },
+    {
+      "row": 11,
+      "reasons": [
+        "duplicate appointment_id 'A-1005'"
+      ]
+    },
+    {
+      "row": 12,
+      "reasons": [
+        "completed visits need checked_in_at and seen_at with offsets"
+      ]
+    }
+  ]
+}

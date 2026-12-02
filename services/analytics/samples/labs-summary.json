@@ -1,0 +1,164 @@
+{
+  "input": 19,
+  "accepted": 10,
+  "quarantined": 9,
+  "missingByField": {
+    "value": 2
+  },
+  "summary": [
+    {
+      "testCode": "CREA",
+      "testName": "Creatinine",
+      "unit": "mg/dL",
+      "count": 1,
+      "min": 0.994,
+      "max": 0.994,
+      "median": 0.994,
+      "outsideReferenceRate": 0.0,
+      "medianTurnaroundHours": 5.2,
+      "p90TurnaroundHours": 5.2,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 1
+    },
+    {
+      "testCode": "CRP",
+      "testName": "C-reactive protein",
+      "unit": "mg/L",
+      "count": 1,
+      "min": 12.0,
+      "max": 12.0,
+      "median": 12.0,
+      "outsideReferenceRate": 1.0,
+      "medianTurnaroundHours": 3.0,
+      "p90TurnaroundHours": 3.0,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 0
+    },
+    {
+      "testCode": "GLU",
+      "testName": "Glucose (fasting)",
+      "unit": "mg/dL",
+      "count": 3,
+      "min": 65.0,
+      "max": 129.715,
+      "median": 92.0,
+      "outsideReferenceRate": 0.6667,
+      "medianTurnaroundHours": 1.9,
+      "p90TurnaroundHours": 3.0,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 1
+    },
+    {
+      "testCode": "HB",
+      "testName": "Haemoglobin",
+      "unit": "g/dL",
+      "count": 2,
+      "min": 12.8,
+      "max": 13.4,
+      "median": 13.1,
+      "outsideReferenceRate": 0.0,
+      "medianTurnaroundHours": 2.3,
+      "p90TurnaroundHours": 3.0,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 1
+    },
+    {
+      "testCode": "HBA1C",
+      "testName": "Haemoglobin A1c",
+      "unit": "%",
+      "count": 1,
+      "min": 6.1,
+      "max": 6.1,
+      "median": 6.1,
+      "outsideReferenceRate": 1.0,
+      "medianTurnaroundHours": 47.7,
+      "p90TurnaroundHours": 47.7,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 0
+    },
+    {
+      "testCode": "K",
+      "testName": "Potassium",
+      "unit": "mmol/L",
+      "count": 1,
+      "min": 4.1,
+      "max": 4.1,
+      "median": 4.1,
+      "outsideReferenceRate": 0.0,
+      "medianTurnaroundHours": 1.5,
+      "p90TurnaroundHours": 1.5,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 0
+    },
+    {
+      "testCode": "TSH",
+      "testName": "Thyroid stimulating hormone",
+      "unit": "mIU/L",
+      "count": 1,
+      "min": 2.1,
+      "max": 2.1,
+      "median": 2.1,
+      "outsideReferenceRate": 0.0,
+      "medianTurnaroundHours": 22.8,
+      "p90TurnaroundHours": 22.8,
+      "withinTargetRate": 1.0,
+      "convertedFromAlternateUnit": 0
+    }
+  ],
+  "quarantine": [
+    {
+      "row": 11,
+      "reasons": [
+        "missing value"
+      ]
+    },
+    {
+      "row": 12,
+      "reasons": [
+        "value is not a number"
+      ]
+    },
+    {
+      "row": 13,
+      "reasons": [
+        "unit 'mg/dL' not accepted for K (use mmol/L or mEq/L)"
+      ]
+    },
+    {
+      "row": 14,
+      "reasons": [
+        "value 135.0 g/dL outside plausible range 1-25"
+      ]
+    },
+    {
+      "row": 15,
+      "reasons": [
+        "unknown test code 'XYZ'"
+      ]
+    },
+    {
+      "row": 16,
+      "reasons": [
+        "collected_at: timestamp has no time zone offset"
+      ]
+    },
+    {
+      "row": 17,
+      "reasons": [
+        "resulted_at is before collected_at"
+      ]
+    },
+    {
+      "row": 18,
+      "reasons": [
+        "duplicate of an earlier row (same patient, test and collection time)"
+      ]
+    },
+    {
+      "row": 19,
+      "reasons": [
+        "missing value"
+      ]
+    }
+  ]
+}

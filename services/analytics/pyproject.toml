@@ -1,0 +1,17 @@
+[project]
+name = "medicore-analytics"
+version = "1.0.0"
+description = "MediCore clinical analytics: utilisation, wait-time, lab-turnaround and population reports plus the clinical data processing pipeline"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP017", "B008"]

@@ -1,0 +1,20 @@
+{
+  "labs": {
+    "rows": 100000,
+    "seconds": 0.691,
+    "accepted": 98000,
+    "quarantined": 2000,
+    "rowsPerSecond": 144717
+  },
+  "appointments": {
+    "rows": 50000,
+    "seconds": 0.247,
+    "accepted": 50000,
+    "rowsPerSecond": 202429
+  },
+  "population": {
+    "rows": 200000,
+    "seconds": 0.324,
+    "rowsPerSecond": 617283
+  }
+}

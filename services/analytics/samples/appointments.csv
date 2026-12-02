@@ -1,0 +1,12 @@
+appointment_id,provider,department,scheduled_local,timezone,status,checked_in_at,seen_at
+A-1001,Dr Arjun Mehta,General Medicine,2026-11-02T09:00,Asia/Kolkata,completed,2026-11-02T08:50:00+05:30,2026-11-02T09:05:00+05:30
+A-1002,Dr Arjun Mehta,General Medicine,2026-11-02T09:15,Asia/Kolkata,completed,2026-11-02T09:10:00+05:30,2026-11-02T09:40:00+05:30
+A-1003,Dr Arjun Mehta,General Medicine,2026-11-02T09:30,Asia/Kolkata,no_show,,
+A-1004,Dr Arjun Mehta,General Medicine,2026-11-02T09:45,Asia/Kolkata,cancelled,,
+A-1005,Dr Kavya Rao,Cardiology,2026-11-02T10:00,Asia/Kolkata,completed,2026-11-02T09:55:00+05:30,2026-11-02T10:20:00+05:30
+A-1006,Dr Sam Evans,Telehealth (UK),2027-03-28T01:30,Europe/London,booked,,
+A-1007,Dr Sam Evans,Telehealth (UK),2026-10-25T01:30,Europe/London,completed,2026-10-25T01:25:00+01:00,2026-10-25T01:32:00+01:00
+A-1008,Dr Sam Evans,Telehealth (UK),2026-11-02T09:00,Mars/Olympus,completed,2026-11-02T08:55:00Z,2026-11-02T09:00:00Z
+A-1009,Dr Kavya Rao,Cardiology,2026-11-02T10:30,Asia/Kolkata,seen,,
+A-1005,Dr Kavya Rao,Cardiology,2026-11-02T11:00,Asia/Kolkata,completed,2026-11-02T10:55:00+05:30,2026-11-02T11:05:00+05:30
+A-1010,Dr Kavya Rao,Cardiology,2026-11-02T11:30,Asia/Kolkata,completed,2026-11-02T11:25:00+05:30,
