@@ -1,0 +1,17 @@
+[project]
+name = "medicore-fhir-mock"
+version = "1.0.0"
+description = "Local FHIR R4 mock server for synthetic-data interoperability testing"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP017", "B008"]
