@@ -1,0 +1,28 @@
+== restore drill 2026-12-02T15:19:08Z on database medicore
+{"event":"backup_complete","file":"medicore-20261202T151908Z.dump.enc","bytes":187328,"encrypted":true}
+== the backup is not readable without the key
+ok: file starts with OpenSSL salt header, not PGDMP
+ok: wrong key is rejected
+== restore into medicore_restore_check
+/tmp/backups/medicore-20261202T151908Z.dump.enc: OK
+NOTICE:  database "medicore_restore_check" does not exist, skipping
+migrations=5
+users=12
+patients=83
+appointments=213
+lab_results=95
+audit_events=57
+record_access_log=14
+no_overlaps=true
+results_match_orders=true
+Restore into medicore_restore_check verified. To switch over: stop api/worker, rename databases, start them again.
+== live vs restored (patients, appointments, results, AUDIT and ACCESS logs must all survive)
+ok   SELECT count(*) FROM patients -> 83
+ok   SELECT count(*) FROM appointments -> 213
+ok   SELECT count(*) FROM lab_results -> 95
+ok   SELECT count(*) FROM audit_events -> 57
+ok   SELECT count(*) FROM record_access_log -> 14
+ok   SELECT coalesce(sum(total_minor),0) FROM invoices -> 0
+== restored audit trail is still append-only
+ok: DELETE on restored audit_events is refused
+== drill passed in 1s (RTO for this data size); RPO = time since the last scheduled backup (24 h max)

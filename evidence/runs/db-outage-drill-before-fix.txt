@@ -1,0 +1,8 @@
+15:13:17Z before: /ready -> 200  {"status":"ready","checks":{"redis":"ok","database":"ok"}}
+15:13:17Z stopping the database: su postgres -c '/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg/data stop -m fast'
+15:13:19Z during: /health -> 200 (liveness unaffected)
+15:13:19Z during: /ready  -> {"status":"not_ready","checks":{"redis":"ok","database":"fail"}} [503]
+15:13:19Z during: GET /api/v1/appointments -> {"error":{"code":"INTERNAL_ERROR","message":"Something went wrong. Please try again.","requestId":"fd34414e-4d41-4d16-aa30-2a4f59cff8a8"}} [500]
+15:13:19Z starting the database: su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg/data -l /tmp/pg/log -o '-p 5432 -k /tmp' start"
+15:13:19Z after: /ready -> {"status":"ready","checks":{"redis":"ok","database":"ok"}} [200] after 1s
+15:13:20Z after: GET /api/v1/appointments -> 200 (the pool reconnects by itself)

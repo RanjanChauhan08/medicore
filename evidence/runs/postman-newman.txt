@@ -1,0 +1,487 @@
+newman
+
+MediCore API (synthetic data)
+
+❏ Patients
+↳ End a care-team membership.
+  DELETE http://localhost:4290/api/v1/patients//care-team/ [401 Unauthorized, 1.08kB, 18ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Search patients the caller may see (reception/billing: all; clinicians: care team; patients: self).
+  GET http://localhost:4290/api/v1/patients [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Register a synthetic patient (MRN assigned, consents recorded).
+  POST http://localhost:4290/api/v1/patients [401 Unauthorized, 1.08kB, 7ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Demographics, shaped by access basis (the lab sees identification only). 404 without a relationship.
+  GET http://localhost:4290/api/v1/patients/ [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Update demographics. Patients may change contact details only.
+  PATCH http://localhost:4290/api/v1/patients/ [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Who accessed this record, when and on what basis (including refused attempts).
+  GET http://localhost:4290/api/v1/patients//access-log [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Clinical summary: allergies, diagnoses, medications, results, appointments, consents, care team.
+  GET http://localhost:4290/api/v1/patients//summary [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Record an allergy.
+  POST http://localhost:4290/api/v1/patients//allergies [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Emergency access for 4 hours with a stated reason. Always audited; administrators are alerted.
+  POST http://localhost:4290/api/v1/patients//break-glass [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Assign a nurse or consulting doctor (attending doctor only, not via break-glass).
+  POST http://localhost:4290/api/v1/patients//care-team [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Administration
+↳ Hospital-wide record access log (allowed and denied).
+  GET http://localhost:4290/api/v1/admin/access-log [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Append-only audit trail of changes (filter by action prefix, actor, patient, entity).
+  GET http://localhost:4290/api/v1/admin/audit [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Background jobs that exhausted their retries.
+  GET http://localhost:4290/api/v1/admin/jobs/failed [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Notification delivery health: delayed, failed, suppressed; outbox backlog.
+  GET http://localhost:4290/api/v1/admin/notifications [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ The role → permission matrix enforced by the API.
+  GET http://localhost:4290/api/v1/admin/permissions [401 Unauthorized, 1.08kB, 1ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Staff with repeated denied access and all break-glass uses in a window.
+  GET http://localhost:4290/api/v1/admin/security/summary [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Users and roles.
+  GET http://localhost:4290/api/v1/admin/users [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Create a staff account (MFA on, one-time temporary password).
+  POST http://localhost:4290/api/v1/admin/users [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Change role or disable; sessions and care-team access end at once.
+  PATCH http://localhost:4290/api/v1/admin/users/ [401 Unauthorized, 1.08kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Retry a failed job (processors are idempotent).
+  POST http://localhost:4290/api/v1/admin/jobs/failed//retry [401 Unauthorized, 1.08kB, 1ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Appointments
+↳ Appointments the caller may see (patient: own; doctor: own schedule; nurse: department/care team; reception: all).
+  GET http://localhost:4290/api/v1/appointments [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Book. Must fit the doctor’s working hours and slot grid; overlaps are impossible (database exclusion constraint).
+  POST http://localhost:4290/api/v1/appointments [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ One appointment (404 if not visible to the caller).
+  GET http://localhost:4290/api/v1/appointments/ [401 Unauthorized, 1.08kB, 1ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Status history (append-only).
+  GET http://localhost:4290/api/v1/appointments//history [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Cancel. Patients only until the cut-off (default 2 h). Frees the slot for the waiting list.
+  POST http://localhost:4290/api/v1/appointments//cancel [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Check in (from 2 h before until the end time).
+  POST http://localhost:4290/api/v1/appointments//check-in [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Record a no-show (15 min after the start).
+  POST http://localhost:4290/api/v1/appointments//no-show [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Atomic cancel + rebook: if the new time is taken, nothing changes.
+  POST http://localhost:4290/api/v1/appointments//reschedule [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Auth
+↳ The signed-in user.
+  GET http://localhost:4290/api/v1/auth/me [401 Unauthorized, 1.08kB, 1ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Change password; other sessions are revoked.
+  POST http://localhost:4290/api/v1/auth/change-password [401 Unauthorized, 1.08kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Sign in (run first)
+  POST http://localhost:4290/api/v1/auth/login [200 OK, 1.09kB, 83ms]
+  ✓  has a request id
+  ✓  signed in
+
+↳ End this session.
+  POST http://localhost:4290/api/v1/auth/logout [200 OK, 980B, 3ms]
+  ✓  has a request id
+
+↳ End every session of this user.
+  POST http://localhost:4290/api/v1/auth/logout-all [401 Unauthorized, 1.08kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Complete sign-in with the 6-digit code (sandbox SMS).
+  POST http://localhost:4290/api/v1/auth/mfa/verify [200 OK, 1.6kB, 11ms]
+  ✓  has a request id
+
+↳ Re-enter the password to unlock sensitive actions for 5 minutes.
+  POST http://localhost:4290/api/v1/auth/reauth [200 OK, 1.01kB, 78ms]
+  ✓  has a request id
+
+↳ Rotate the refresh token. Reusing an old token revokes the session.
+  POST http://localhost:4290/api/v1/auth/refresh [200 OK, 1.6kB, 7ms]
+  ✓  has a request id
+
+❏ Billing
+↳ Finished encounters not yet invoiced (date, department, doctor — no clinical content).
+  GET http://localhost:4290/api/v1/billable-encounters [403 Forbidden, 1.09kB, 8ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Invoices (patients: own, issued only).
+  GET http://localhost:4290/api/v1/invoices [403 Forbidden, 1.09kB, 5ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Draft invoice, optionally for a finished encounter (one live invoice per encounter).
+  POST http://localhost:4290/api/v1/invoices [403 Forbidden, 1.09kB, 18ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Invoice with lines and payments.
+  GET http://localhost:4290/api/v1/invoices/ [403 Forbidden, 1.09kB, 10ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Billable services and prices (simulated).
+  GET http://localhost:4290/api/v1/service-catalog [403 Forbidden, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Issue (draft → issued); the patient is notified.
+  POST http://localhost:4290/api/v1/invoices//issue [404 Not Found, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Record a simulated payment. Idempotency-Key REQUIRED.
+  POST http://localhost:4290/api/v1/invoices//payments [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Void an unpaid invoice.
+  POST http://localhost:4290/api/v1/invoices//void [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Providers & schedules
+↳ Departments with their time zone and number of doctors.
+  GET http://localhost:4290/api/v1/departments [200 OK, 1.45kB, 4ms]
+  ✓  has a request id
+
+↳ Create a department.
+  POST http://localhost:4290/api/v1/departments [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Doctor (or nurse) directory.
+  GET http://localhost:4290/api/v1/providers [200 OK, 1.71kB, 4ms]
+  ✓  has a request id
+
+↳ Free slots on a date in the doctor’s time zone (UTC instants plus local times; DST-aware).
+  GET http://localhost:4290/api/v1/providers/89723d67-64a3-4378-bbb9-d0689677b41e/availability [400 Bad Request, 1.13kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Weekly working hours (wall-clock, provider time zone) and blocked time.
+  GET http://localhost:4290/api/v1/providers/89723d67-64a3-4378-bbb9-d0689677b41e/schedule [200 OK, 3.22kB, 4ms]
+  ✓  has a request id
+
+↳ Replace weekly working hours. Overlapping blocks are refused by the database.
+  PUT http://localhost:4290/api/v1/providers/89723d67-64a3-4378-bbb9-d0689677b41e/schedule [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Block time (leave). Reports how many existing appointments need rescheduling.
+  POST http://localhost:4290/api/v1/providers/89723d67-64a3-4378-bbb9-d0689677b41e/blocks [403 Forbidden, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Encounters
+↳ Encounter with diagnoses, prescriptions and lab orders.
+  GET http://localhost:4290/api/v1/encounters/ [404 Not Found, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Update notes (treating doctor) or vitals (doctor/nurse). Vitals are range-checked.
+  PATCH http://localhost:4290/api/v1/encounters/ [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Encounters of a patient.
+  GET http://localhost:4290/api/v1/patients//encounters [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Start the visit: appointment must be checked in; treatment consent required.
+  POST http://localhost:4290/api/v1/appointments//encounter [404 Not Found, 1.09kB, 7ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Record a diagnosis (ICD-10 shaped code).
+  POST http://localhost:4290/api/v1/encounters//diagnoses [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Finish (no unsigned prescriptions may remain). Completes the appointment.
+  POST http://localhost:4290/api/v1/encounters//finish [404 Not Found, 1.09kB, 5ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ FHIR
+↳ The patient as a FHIR R4 Patient (HTEST security label).
+  GET http://localhost:4290/api/v1/fhir/Patient/ [404 Not Found, 1.09kB, 5ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Bundle of Patient, Appointment, Encounter and Observation (verified results). Requires data-sharing consent.
+  GET http://localhost:4290/api/v1/fhir/Patient//$everything [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Recent exports/imports with status, counts and errors.
+  GET http://localhost:4290/api/v1/fhir/exchanges [200 OK, 1.39kB, 3ms]
+  ✓  has a request id
+
+↳ CapabilityStatement of the read-only FHIR facade.
+  GET http://localhost:4290/api/v1/fhir/metadata [200 OK, 1.28kB, 3ms]
+  ✓  has a request id
+
+↳ Queue an export to the FHIR server (conditional updates; unchanged resources skipped unless force=true). Consent re-checked when the job runs.
+  POST http://localhost:4290/api/v1/fhir/exports [400 Bad Request, 1.15kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Queue import of a Patient from the FHIR server (idempotent by source URL; validated).
+  POST http://localhost:4290/api/v1/fhir/imports [403 Forbidden, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Labs
+↳ Worklist (lab: all open; nurse: department/care team; doctor: own orders), stat first.
+  GET http://localhost:4290/api/v1/lab-orders [200 OK, 63.59kB, 10ms]
+  ✓  has a request id
+
+↳ Order with all result versions.
+  GET http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b [200 OK, 2.23kB, 9ms]
+  ✓  has a request id
+
+↳ Lab catalogue: units, accepted alternative unit, reference ranges, target turnaround.
+  GET http://localhost:4290/api/v1/lab-tests [200 OK, 2.13kB, 4ms]
+  ✓  has a request id
+
+↳ Lab orders and current results of a patient.
+  GET http://localhost:4290/api/v1/patients//lab-results [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Order a test; an accession number is assigned.
+  POST http://localhost:4290/api/v1/encounters//lab-orders [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Correct a result: a new version supersedes the old one; needs re-verification.
+  POST http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b/amend [403 Forbidden, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Cancel an order (before processing).
+  POST http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b/cancel [400 Bad Request, 1.13kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Specimen collected; the scanned label must match.
+  POST http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b/collect [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Enter the result. Accession number AND MRN must match the order; unit converted; implausible values refused.
+  POST http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b/result [403 Forbidden, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Processing started.
+  POST http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b/start [403 Forbidden, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Doctor verifies; the patient is told a result is available.
+  POST http://localhost:4290/api/v1/lab-orders/a689c560-0ae1-455a-8d73-531f6c65a32b/verify [409 Conflict, 1.19kB, 6ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Me
+↳ Doctors or nurses (names only) for care-team assignment.
+  GET http://localhost:4290/api/v1/me/colleagues [400 Bad Request, 1.13kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Sandbox email/SMS sent to this user or their patient record.
+  GET http://localhost:4290/api/v1/me/notifications [200 OK, 1.89kB, 3ms]
+  ✓  has a request id
+
+↳ Profile, staff department and (for patients) their record id and MRN.
+  GET http://localhost:4290/api/v1/me/profile [200 OK, 1.32kB, 3ms]
+  ✓  has a request id
+
+❏ Prescriptions
+↳ The synthetic formulary with dose limits.
+  GET http://localhost:4290/api/v1/medications [200 OK, 2.33kB, 5ms]
+  ✓  has a request id
+
+↳ Prescriptions of a patient (patients do not see drafts).
+  GET http://localhost:4290/api/v1/patients//prescriptions [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Prescribe (draft). Server checks formulary, unit, route, single/daily dose, allergies, duplicates, consent.
+  POST http://localhost:4290/api/v1/encounters//prescriptions [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Cancel with a reason.
+  POST http://localhost:4290/api/v1/prescriptions//cancel [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Complete an active prescription.
+  POST http://localhost:4290/api/v1/prescriptions//complete [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Sign a draft (draft → active).
+  POST http://localhost:4290/api/v1/prescriptions//sign [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Consents
+↳ Current consent per type and the change history.
+  GET http://localhost:4290/api/v1/patients//consents [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Grant or revoke consent (treatment, data_sharing, communications, research). Revoking data sharing blocks queued FHIR exports.
+  PUT http://localhost:4290/api/v1/patients//consents/data_sharing [404 Not Found, 1.09kB, 4ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Reports
+↳ Order-to-result hours per test, share within target, overdue open orders.
+  GET http://localhost:4290/api/v1/reports/lab-turnaround [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Synthetic population by age band, sex and city with small-cell suppression. No diagnoses.
+  GET http://localhost:4290/api/v1/reports/population [403 Forbidden, 1.09kB, 3ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Booked vs scheduled minutes, cancellation and no-show rates per doctor and department.
+  GET http://localhost:4290/api/v1/reports/utilization [403 Forbidden, 1.09kB, 6ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Check-in to being seen: median and p90 per department.
+  GET http://localhost:4290/api/v1/reports/wait-times [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+❏ Waiting list
+↳ Waiting-list entries (patients: own).
+  GET http://localhost:4290/api/v1/waitlist [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Join the waiting list for a department (optionally a doctor) and date range.
+  POST http://localhost:4290/api/v1/waitlist [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Accept an offered slot (books it).
+  POST http://localhost:4290/api/v1/waitlist//accept [403 Forbidden, 1.09kB, 2ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+↳ Leave the waiting list.
+  POST http://localhost:4290/api/v1/waitlist//cancel [403 Forbidden, 1.09kB, 1ms]
+  ✓  has a request id
+  ✓  error has the standard shape
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               93 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │              104 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │              171 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 1630ms                                   │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 83.4kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 1ms, max: 83ms, s.d.: 11ms] │
+└──────────────────────────────────────────────────────────────┘

@@ -1,0 +1,17 @@
+== first run (empty database)
+applied 001_identity.sql
+applied 002_patients.sql
+applied 003_scheduling.sql
+applied 004_clinical.sql
+applied 005_billing_operations.sql
+migrations up to date
+== second run (must apply nothing)
+migrations up to date
+== seed
+{"seeded":true}
+== seed again (idempotent)
+{"skipped":true}
+== an edited migration is refused
+Migration 005_billing_operations.sql was changed after it was applied
+== tables
+36 tables

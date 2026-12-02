@@ -1,0 +1,61 @@
+{
+  "ranAt": "2026-12-02T15:20:01.731Z",
+  "A_unauthorizedAccess": {
+    "detection": "GET /admin/security/summary + medicore_record_access_total{outcome=\"denied\"}",
+    "flagged": {
+      "actor_id": "80da0f44-bb9e-446a-8258-2a69f44df839",
+      "actor_name": "Anita Thomas",
+      "actor_role": "nurse",
+      "denied": 6,
+      "distinct_patients": 1,
+      "first_at": "2026-12-02T15:20:02.216Z",
+      "last_at": "2026-12-02T15:20:02.239Z",
+      "suspicious": true
+    },
+    "pass": true
+  },
+  "B_appointmentConflict": {
+    "statuses": [
+      201,
+      409,
+      409,
+      409,
+      409
+    ],
+    "pass": true
+  },
+  "C_delayedNotifications": {
+    "attemptsDuringOutage": [
+      "failed: connect ECONNREFUSED 127.0.0.1:1",
+      "failed: connect ECONNREFUSED 127.0.0.1:1",
+      "failed: connect ECONNREFUSED 127.0.0.1:1"
+    ],
+    "reportedAsDelayed": true,
+    "afterRecovery": {
+      "sent": true
+    },
+    "pass": true
+  },
+  "D_dependencyOutage": {
+    "analytics": {
+      "status": 503,
+      "code": "ANALYTICS_UNAVAILABLE"
+    },
+    "fhirExport": {
+      "error": "FHIR server unreachable: network error",
+      "recorded": {
+        "status": "failed",
+        "error": "FHIR server unreachable: network error"
+      }
+    },
+    "pass": true
+  },
+  "E_wrongLabAssociation": {
+    "status": 422,
+    "code": "SPECIMEN_MISMATCH",
+    "resultsStored": 0,
+    "mismatchAudited": 1,
+    "pass": true
+  },
+  "allPassed": true
+}

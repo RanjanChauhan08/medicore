@@ -1,0 +1,60 @@
+{
+  "ranAt": "2026-12-02T15:20:00.249Z",
+  "overlappingBookings": {
+    "requests": 20,
+    "statuses": {
+      "201": 1,
+      "409": 19
+    },
+    "storedAppointments": 1,
+    "conflictCode": "APPOINTMENT_CONFLICT",
+    "pass": true
+  },
+  "unauthorizedAccess": {
+    "status": 404,
+    "code": "NOT_FOUND",
+    "logged": {
+      "outcome": "denied",
+      "basis": "none",
+      "resource": "patient.summary"
+    },
+    "pass": true
+  },
+  "breakGlass": {
+    "status": 201,
+    "expiresAt": "2026-12-02T19:20:00.712Z",
+    "readAfter": 200,
+    "basis": "break_glass",
+    "audited": true,
+    "pass": true
+  },
+  "consentAwareExport": {
+    "status": 422,
+    "code": "CONSENT_REQUIRED",
+    "pass": true
+  },
+  "patientAccessLog": {
+    "entries": [
+      {
+        "who": "Asha Kapoor",
+        "basis": "self",
+        "outcome": "allowed",
+        "resource": "patient.access_log"
+      },
+      {
+        "who": "Asha Kapoor",
+        "basis": "self",
+        "outcome": "allowed",
+        "resource": "patient.consents.change"
+      },
+      {
+        "who": "Dr Arjun Mehta",
+        "basis": "care_team",
+        "outcome": "allowed",
+        "resource": "fhir.export"
+      }
+    ],
+    "pass": true
+  },
+  "allPassed": true
+}

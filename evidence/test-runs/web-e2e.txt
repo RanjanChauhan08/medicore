@@ -1,0 +1,15 @@
+Running 12 tests using 1 worker
+  -   1 [desktop] › tests/e2e/evidence.spec.ts:27:1 › capture screens
+  ✓   2 [desktop] › tests/e2e/journeys.spec.ts:10:1 › patient books an appointment from free slots, then cancels it (2.4s)
+  ✓   3 [desktop] › tests/e2e/journeys.spec.ts:29:1 › a doctor without a care relationship sees no record; break-glass is audited (3.1s)
+  ✓   4 [desktop] › tests/e2e/journeys.spec.ts:50:1 › lab result: wrong MRN is refused, correct one saved, doctor verifies, patient then sees it (3.2s)
+  ✓   5 [desktop] › tests/e2e/journeys.spec.ts:77:1 › doctor prescribes: unsafe dose refused, valid draft signed (1.9s)
+  ✓   6 [desktop] › tests/e2e/journeys.spec.ts:99:1 › reception registers a patient and books them; admin reports render (2.9s)
+  ✓   7 [desktop] › tests/e2e/smoke.spec.ts:4:1 › login page is usable and labelled (336ms)
+  ✓   8 [desktop] › tests/e2e/smoke.spec.ts:12:1 › each role lands in its own area and cannot open another (6.1s)
+  ✓   9 [desktop] › tests/e2e/smoke.spec.ts:29:1 › protected pages redirect to sign-in (330ms)
+  ✓  10 [mobile] › tests/e2e/smoke.spec.ts:4:1 › login page is usable and labelled (535ms)
+  ✓  11 [mobile] › tests/e2e/smoke.spec.ts:12:1 › each role lands in its own area and cannot open another (5.8s)
+  ✓  12 [mobile] › tests/e2e/smoke.spec.ts:29:1 › protected pages redirect to sign-in (390ms)
+  1 skipped
+  11 passed (1.1m)
