@@ -1,0 +1,10 @@
+{
+  "extends": ["@commitlint/config-conventional"],
+  "rules": {
+    "scope-enum": [
+      2,
+      "always",
+      ["api", "web", "analytics", "fhir", "auth", "privacy", "scheduling", "clinical", "labs", "billing", "db", "deploy", "ci", "docs", "deps", "infra", "release"]
+    ]
+  }
+}
