@@ -1,0 +1,51 @@
+# Explicit review for changes that affect access control or clinical data structures (Assessment 10).
+# Adds the `clinical-review` label, posts the review checklist, and fails until a reviewer OTHER than the
+# author has approved the current head commit. Branch protection lists this check as required.
+name: Clinical change review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const SENSITIVE = [
+              /^apps\/api\/src\/lib\/(permissions|access|consent)\.ts$/,
+              /^apps\/api\/src\/middleware\/auth\.ts$/,
+              /^apps\/api\/src\/modules\/(auth|clinical|appointments|fhir)\//,
+              /^apps\/api\/src\/db\/migrations\//,
+              /^apps\/web\/src\/(middleware\.ts|lib\/auth\/)/,
+            ];
+            const pr = context.payload.pull_request;
+            const files = await github.paginate(github.rest.pulls.listFiles, { ...context.repo, pull_number: pr.number });
+            const hits = files.map((f) => f.filename).filter((f) => SENSITIVE.some((r) => r.test(f)));
+            if (!hits.length) { core.info('No access-control or clinical data changes.'); return; }
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: pr.number, labels: ['clinical-review'] });
+            const marker = '<!-- clinical-review -->';
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: pr.number });
+            if (!comments.some((c) => c.body.includes(marker)))
+              await github.rest.issues.createComment({ ...context.repo, issue_number: pr.number, body: `${marker}
+            ### Clinical / access-control change — explicit review required
+            Files: ${hits.map((h) => '`' + h + '`').join(', ')}
+
+            Reviewer checklist:
+            - [ ] Least privilege kept; record-level access still goes through \`requirePatientAccess\` (404 for no relationship)
+            - [ ] Allowed **and** refused cases tested (incl. cross-patient / IDOR) in \`privacy.test.ts\`
+            - [ ] Consent checks unchanged or deliberately changed and tested
+            - [ ] Migrations additive; integrity constraints kept; no released migration edited
+            - [ ] No clinical content in logs/audit; synthetic data only` });
+            const reviews = await github.paginate(github.rest.pulls.listReviews, { ...context.repo, pull_number: pr.number });
+            const ok = reviews.some((r) => r.state === 'APPROVED' && r.user.login !== pr.user.login && r.commit_id === pr.head.sha);
+            if (!ok) core.setFailed(`Changes to ${hits.length} access-control/clinical file(s) need an approval of the latest commit from someone other than the author.`);

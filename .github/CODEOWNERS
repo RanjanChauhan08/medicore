@@ -1,0 +1,22 @@
+# Reviews are requested automatically; branch protection requires an approval from the owners.
+# Replace @RanjanChauhan08 with real accounts: changes to access control or clinical data structures
+# need a SECOND reviewer (a privacy/clinical-safety reviewer) as well as the code owner.
+*                                              @RanjanChauhan08
+# Access control: who can see which patient record
+/apps/api/src/lib/permissions.ts               @RanjanChauhan08
+/apps/api/src/lib/access.ts                    @RanjanChauhan08
+/apps/api/src/lib/consent.ts                   @RanjanChauhan08
+/apps/api/src/middleware/auth.ts               @RanjanChauhan08
+/apps/api/src/modules/auth/                    @RanjanChauhan08
+/apps/web/src/lib/auth/                        @RanjanChauhan08
+/apps/web/src/middleware.ts                    @RanjanChauhan08
+# Clinical workflow and data structures
+/apps/api/src/db/migrations/                   @RanjanChauhan08
+/apps/api/src/modules/clinical/                @RanjanChauhan08
+/apps/api/src/modules/appointments/            @RanjanChauhan08
+/apps/api/src/modules/fhir/                    @RanjanChauhan08
+/services/analytics/app/                       @RanjanChauhan08
+# Delivery pipeline and infrastructure
+/.github/                                      @RanjanChauhan08
+/infra/                                        @RanjanChauhan08
+/docker-compose*.yml                           @RanjanChauhan08
