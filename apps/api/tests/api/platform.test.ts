@@ -49,6 +49,19 @@ describe('platform', () => {
     expect(JSON.stringify(res.body)).not.toContain('connection to server lost');
   });
 
+  it('INCIDENT DRILL (database outage): an unreachable database gives 503 + Retry-After, not a 500', async () => {
+    const { pool } = await import('../../src/db/pool.js');
+    const auth = await bearer(RECEPTION);
+    const err = Object.assign(new Error('connect ECONNREFUSED 127.0.0.1:5432'), { code: 'ECONNREFUSED' });
+    const spy = vi.spyOn(pool, 'query').mockRejectedValue(err);
+    const res = await api().get('/api/v1/departments').set(auth);
+    spy.mockRestore();
+    expect(res.status).toBe(503);
+    expect(res.headers['retry-after']).toBe('5');
+    expect(res.body.error.code).toBe('SERVICE_UNAVAILABLE');
+    expect(JSON.stringify(res.body)).not.toContain('ECONNREFUSED');
+  });
+
   it('sets security headers and forbids caching of clinical responses', async () => {
     const res = await api()
       .get('/api/v1/me/profile')

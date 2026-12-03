@@ -1,0 +1,8 @@
+15:13:49Z before: /ready -> 200  {"status":"ready","checks":{"redis":"ok","database":"ok"}}
+15:13:49Z stopping the database: su postgres -c '/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg/data stop -m fast'
+15:13:51Z during: /health -> 200 (liveness unaffected)
+15:13:51Z during: /ready  -> {"status":"not_ready","checks":{"redis":"ok","database":"fail"}} [503]
+15:13:51Z during: GET /api/v1/appointments -> {"error":{"code":"SERVICE_UNAVAILABLE","message":"The service is temporarily unavailable. Please try again in a moment; nothing was changed.","requestId":"00f0c29a-cda3-431f-a3de-50e86136b6fc"}} [503]
+15:13:51Z starting the database: su postgres -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/pg/data -l /tmp/pg/log -o '-p 5432 -k /tmp' start"
+15:13:51Z after: /ready -> {"status":"ready","checks":{"redis":"ok","database":"ok"}} [200] after 1s
+15:13:51Z after: GET /api/v1/appointments -> 200 (the pool reconnects by itself)
