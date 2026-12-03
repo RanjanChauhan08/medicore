@@ -32,6 +32,13 @@ describe('time zones and daylight saving', () => {
     ]);
   });
 
+  it('skips local times that do not exist on the spring-forward day', () => {
+    // 29 Mar 2026: clocks go 01:00 -> 02:00 in London, so 01:00 and 01:30 local never happen.
+    const slots = availableSlots('2026-03-29', london, [], PAST);
+    expect(slots.map((s) => s.localStart)).toEqual(['02:00', '02:30']);
+    expect(slots[0]!.startsAt).toBe('2026-03-29T01:00:00.000Z');
+  });
+
   it('keeps wall-clock times on the fall-back day (UTC shifts by an hour)', () => {
     const summer = availableSlots('2026-07-01', london, [], PAST);
     const winter = availableSlots('2026-12-01', london, [], PAST);
