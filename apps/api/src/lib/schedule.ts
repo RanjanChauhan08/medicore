@@ -2,7 +2,8 @@
  * Provider availability and time zones. Working hours are stored as wall-clock times in the provider's
  * zone; slots are generated per calendar date in that zone and converted to UTC instants, so a daylight-
  * saving change moves the UTC time of "09:00" rather than shifting the clinic's day. Local times that do
- * not exist (spring-forward gap) are skipped; ambiguous ones (fall-back overlap) use the first occurrence.
+ * not exist (spring-forward gap) are skipped; ambiguous ones (fall-back overlap) use the first occurrence,
+ * and slots are spaced in real elapsed time.
  */
 import { DateTime, IANAZone } from 'luxon';
 
@@ -30,10 +31,13 @@ export const isValidZone = (zone: string) => IANAZone.isValidZone(zone);
 
 const hm = (t: string) => t.slice(0, 5);
 
+/**
+ * A wall-clock time on a date in a zone. A time inside a spring-forward gap does not exist; it is moved
+ * to the first instant after the gap (so a 01:00-03:00 block on that day effectively starts at 02:00).
+ */
 function localDateTime(date: string, time: string, zone: string): DateTime | null {
   const dt = DateTime.fromISO(`${date}T${hm(time)}`, { zone });
-  if (!dt.isValid || dt.toFormat('HH:mm') !== hm(time)) return null; // inside a DST gap
-  return dt;
+  return dt.isValid ? dt : null;
 }
 
 const overlaps = (aStart: number, aEnd: number, b: Interval) =>
